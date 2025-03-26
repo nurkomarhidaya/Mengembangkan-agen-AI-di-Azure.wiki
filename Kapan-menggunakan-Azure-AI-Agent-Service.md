@@ -300,3 +300,25 @@ Sekarang setelah Anda menyelesaikan latihan, Anda harus menghapus sumber daya cl
 2. Pada toolbar, pilih Hapus grup sumber daya.
 3. Masukkan nama grup sumber daya dan konfirmasikan bahwa Anda ingin menghapusnya.
 
+![image](https://github.com/user-attachments/assets/66112a9f-5534-40de-aae0-ea8e83b95e5d)
+
+# Ringkasan
+
+Agen AI mewakili kemajuan yang signifikan di bidang kecerdasan buatan, menawarkan banyak manfaat bagi bisnis dan individu. Dengan mengotomatiskan tugas rutin, meningkatkan pengambilan keputusan, dan memberikan solusi yang dapat diskalakan, agen AI mengubah cara kita bekerja dan berinteraksi dengan teknologi. Seiring dengan terus berkembangnya agen-agen ini, aplikasi potensial mereka hanya akan berkembang, mendorong inovasi dan efisiensi lebih lanjut di berbagai sektor.
+
+Dalam modul ini, Anda belajar tentang tujuan Azure AI Agent Service, fitur utamanya, proses penyiapan, dan kemampuan integrasinya dengan layanan Azure AI lainnya. Kami juga mengatasi tantangan membangun, menerapkan, dan menskalakan agen AI. Azure AI Agent Service memecahkan beberapa tantangan ini, menyediakan lingkungan yang dikelola sepenuhnya untuk membuat agen AI berkualitas tinggi yang dapat diperluas dengan pengkodean dan manajemen infrastruktur minimal.
+
+Teknik yang dibahas dalam modul ini menunjukkan beberapa keunggulan, termasuk pemanggilan alat otomatis, manajemen data yang aman, dan pemilihan model yang fleksibel. Fitur-fitur ini memungkinkan pengembang untuk fokus menciptakan solusi cerdas sambil memastikan keamanan dan kepatuhan tingkat perusahaan. Dampak bisnis mencakup proses pengembangan yang efisien, pengurangan overhead operasional, dan kemampuan AI yang ditingkatkan.
+
+Setelah menyelesaikan modul ini, Anda sekarang dapat:
+
+* Menjelaskan tujuan agen AI
+* Menjelaskan fitur utama Azure AI Agent Service
+* Membangun agen menggunakan Azure AI Agent Service
+* Mengintegrasikan agen di Azure AI Agent Service ke dalam aplikasi Anda sendiri
+
+## Bacaan lebih lanjut:
+
+* [Panduan Mulai Cepat untuk Azure AI Agent Service](https://learn.microsoft.com/en-us/azure/ai-services/agents/quickstart)
+* [Apa yang baru di Azure AI Agent Service](https://learn.microsoft.com/en-us/azure/ai-services/agents/whats-new)
+* Untuk instruksi terperinci, lihat [panduan mulai cepat](https://learn.microsoft.com/en-us/azure/ai-services/agents/quickstart).
