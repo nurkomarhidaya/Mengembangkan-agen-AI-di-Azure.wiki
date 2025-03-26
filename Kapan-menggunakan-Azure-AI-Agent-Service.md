@@ -1,0 +1,141 @@
+Azure AI Agent Service adalah alat canggih yang memungkinkan pengembang membuat, menyebarkan, dan mengelola agen AI secara efisien. Unit ini mencakup skenario di mana Azure AI Agent Service dapat diterapkan, manfaat menggunakannya, dan cara mengintegrasikannya dengan layanan Azure lainnya.
+
+# Di mana Azure AI Agent Service berlaku
+
+Azure AI Agent Service ideal untuk skenario yang memerlukan model bahasa tingkat lanjut untuk otomatisasi alur kerja. Ini dapat digunakan untuk:
+
+* Jawab pertanyaan menggunakan sumber data real-time atau berpemilik.
+* Buat keputusan dan lakukan tindakan berdasarkan input pengguna.
+* Otomatiskan alur kerja yang kompleks dengan menggabungkan model AI generatif dengan alat yang berinteraksi dengan data dunia nyata.
+
+Misalnya, agen AI dapat dibuat untuk menghasilkan laporan, menganalisis data, atau bahkan berinteraksi dengan pengguna melalui aplikasi atau chatbot, sehingga cocok untuk dukungan pelanggan, analisis data, dan pelaporan otomatis.
+
+# Manajemen sumber daya
+
+Azure AI Agent Service dikelola sepenuhnya dan dirancang untuk membantu pengembang membangun agen tanpa harus khawatir tentang sumber daya yang mendasarinya. Melalui Azure, AI Foundry dan Layanan Agen akan menyediakan sumber daya cloud yang diperlukan. Jika diinginkan, Anda dapat memilih untuk menghubungkan sumber daya Anda sendiri saat membangun agen, memberi Anda fleksibilitas untuk memanfaatkan Azure namun paling cocok untuk Anda.
+
+![image](https://github.com/user-attachments/assets/0b093ee0-d7a8-4afb-9a87-164e98fff62f)
+
+# Kode yang disederhanakan
+
+Solusi sebelumnya untuk mencapai pengalaman seperti agen membutuhkan ratusan baris kode untuk melakukan hal-hal seperti mereferensikan data pembumian, atau menghubungkan ke fungsi kustom. Layanan Agen sekarang menyederhanakan semua itu, mendukung pemanggilan fungsi sisi klien hanya dengan beberapa baris kode dan koneksi ke Azure Functions atau alat yang ditentukan OpenAPI.
+
+# Opsi pembuatan agen
+
+Azure AI Agent Service menawarkan beberapa keuntungan untuk membuat agen, tetapi tidak selalu merupakan solusi terbaik untuk kasus penggunaan Anda. Misalnya, jika Anda mencoba membangun integrasi dengan Microsoft 365, Anda dapat memilih pembuat agen Copilot Studio dan jika Anda mencoba mengatur beberapa agen, Anda dapat memilih Kerangka Kerja Agen Kernel Semantik.
+
+[Unit Dasar-dasar Agen AI](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/3-agent-development) ini mengeksplorasi lebih banyak opsi untuk membangun agen.
+
+# Integrasi dengan layanan Azure lainnya
+
+Mengintegrasikan Azure AI Agent Service dengan layanan Azure lainnya meningkatkan fungsinya. Misalnya, Layanan Agen dapat terhubung ke:
+
+* Azure Functions: Azure AI Agent Service terintegrasi dengan Azure Functions untuk membuat aplikasi cerdas berbasis peristiwa. Pemicu dan pengikatan di Azure Functions memungkinkan agen AI berinteraksi secara dinamis dengan sistem eksternal.
+* Azure Storage: Gunakan Azure Storage untuk mengelola file data pembumian yang disediakan pengguna dan menyimpan data dengan aman.
+* Azure AI Search: Integrasikan dengan Azure AI Search untuk membumikan agen AI dengan pengetahuan perusahaan yang relevan
+
+Koneksi ke layanan lain dapat dilakukan dalam agen seperti aplikasi terhubung Azure lainnya menggunakan API setiap layanan.
+
+# Latihan - Bangun agen AI
+
+Sekarang kesempatan Anda untuk membangun agen di Azure AI Foundry. Dalam latihan ini, Anda membuat agen dan mengujinya di Taman bermain agen. Anda kemudian akan mengembangkan aplikasi Anda sendiri yang terintegrasi dengan agen melalui Azure AI Agent Service.
+
+## Membuat agen AI (Create an AI agent )
+
+Dalam latihan ini, Anda akan menjelajahi penggunaan alat bawaan di Azure AI Foundry untuk terhubung ke sumber pengetahuan dan menafsirkan kode. Kemudian, Anda akan mengembangkan agen dasar dalam Python atau C# (C# segera hadir).
+
+## Sebelum memulai
+
+Untuk menyelesaikan latihan ini, Anda memerlukan:
+
+* Langganan Azure. Jika Anda belum memilikinya, Anda dapat [mendaftarnya](https://azure.microsoft.com/?azure-portal=true).
+
+## Membuat proyek Azure AI Foundry dan menyebarkan model
+
+Mari kita mulai dengan membuat proyek Azure AI Foundry.
+
+1. Di browser web, buka [portal Azure AI Foundry](https://ai.azure.com/) di dan masuk menggunakan kredensial Azure Anda. Tutup semua tip atau panel mulai cepat yang mungkin terbuka.https://ai.azure.com
+2. Di halaman beranda, pilih + Buat proyek.
+3. Di wizard Buat proyek, masukkan nama proyek yang sesuai (misalnya, ).my-agent-project
+4. Jika Anda belum memiliki hub yang dibuat, Anda akan melihat nama hub baru dan dapat memperluas bagian di bawah ini untuk meninjau sumber daya Azure yang akan dibuat secara otomatis untuk mendukung proyek Anda. Jika Anda menggunakan kembali hub, lewati langkah berikut.
+5. Pilih Sesuaikan dan tentukan pengaturan berikut untuk hub Anda
+
+   * Nama hub: Nama unik - misalnya my-ai-hub
+   * Langganan: Langganan Azure Anda
+   * Grup sumber daya: Buat grup sumber daya baru dengan nama unik (misalnya, ), atau pilih yang sudah adamy-ai-resources
+   * Lokasi: Pilih wilayah dari berikut ini:*
+      * Eastus
+      * Eastus2
+      * Swediatengah
+      * Westus
+      * Westus3
+
+   * Hubungkan Azure AI Services atau Azure OpenAI: Buat sumber daya Layanan AI baru dengan nama yang sesuai (misalnya, ) atau gunakan yang sudah adamy-ai-services
+   * Hubungkan Azure AI Search: Lewati koneksi
+
+> Kuota model dibatasi di tingkat penyewa oleh kuota regional. Jika batas kuota tercapai nanti dalam latihan, ada kemungkinan Anda perlu membuat proyek lain di wilayah lain.
+
+
+6. Pilih Berikutnya dan tinjau konfigurasi Anda. Kemudian pilih Buat dan tunggu proses selesai.
+7. Setelah selesai, di bagian Aset saya, pilih Model + titik akhir dan sebarkan model dasar gpt-4 dengan pengaturan berikut:
+
+   * Nama penyebaran: Nama unik untuk penyebaran model Anda - misalnya gpt-4-model
+   * Jenis penyebaran: Standar
+   * Versi model: turbo-2024-04-09
+   * Sumber daya AI yang terhubung: Pilih koneksi sumber daya Azure OpenAI Anda
+   * Token per Menit Batas Kurs (ribuan): 5k
+   * Filter konten: DefaultV2
+
+8. Pilih Sebarkan dan tunggu penyebaran selesai.
+
+## Membuat agen AI
+
+Sekarang Anda siap untuk membuat agen Anda.
+
+1. Di panel di sebelah kiri untuk proyek Anda, di bagian Build and custom, pilih halaman Agen.
+2. Jika diminta untuk memilih sumber daya Azure OpenAI Service, pilih yang dibuat dengan nama hub Anda yang digunakan di atas.
+3. Pilih model gpt-4 yang Anda sebarkan di atas.
+4. Tunggu hingga daftar agen dimuat, di mana Anda akan melihat agen baru yang dibuat dengan nama default. Pilih, dan ubah nama Agen menjadi MovieTrendAgent.
+
+## Integrasikan alat bawaan
+
+Sekarang setelah Anda membuat agen, Anda siap untuk menyesuaikan perilakunya. Di sini Anda akan menambahkan alat bawaan untuk menemukan informasi terkini dan memvisualisasikan data.
+
+> Tips: Bagian ini menggunakan Pembumian dengan Pencarian Bing, yang memiliki pertimbangan penggunaan dan keamanan tambahan yang tercakup di [halaman gambaran umum](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?pivots=overview) dokumentasi.
+
+1. Di panel Pengaturan, perbarui instruksi menjadi:
+
+```
+ You are a helpful agent who provides information about movie trends.
+ Keep answers concise, but include as much relevant data as possible.
+```
+
+2. Pilih tombol Coba di taman bermain untuk melihat perilaku tanpa alat.
+3. Di jendela obrolan agen, kirim pertanyaan .What were the 10 most popular movies in 2024?
+4. Amati respons, yang akan menunjukkan model dilatih pada tahun 2023 dan tidak memiliki data saat ini.
+5. Di panel Pengaturan, gulir ke bawah ke bagian Pengetahuan dan pilih + Tambahkan.
+6. Pilih Pembumian dengan Pencarian Bing, lalu pilih tombol + Buat koneksi.
+7. Pada halaman portal Microsoft Azure yang muncul, buat sumber daya Pembumian dengan Pencarian Bing dengan pengaturan berikut:
+
+   * Langganan: Langganan Azure Anda
+   * Grup sumber daya: Pilih grup sumber daya yang Anda buat dengan proyek Azure AI Foundry Anda
+   * Nama: Pilih nama unik secara global (misalnya <your-initials>-bing-search)
+   * Wilayah: Global
+   * Tingkat harga: Pilih satu-satunya tingkat harga yang tersedia
+   * Ketentuan: Pilih kotak centang yang mengonfirmasi bahwa Anda membaca dan memahami pemberitahuan tersebut
+
+8. Navigasikan kembali ke tab Taman bermain Agen dan pilih lagi tombol + Buat koneksi.
+9. Di sini Anda akan melihat sumber daya Pencarian Bing Anda. Pilih tombol Tambahkan koneksi, dan setelah terhubung, klik Hubungkan.
+10. Di panel Pengaturan, temukan bagian alat Tindakan dan pilih + Tambahkan.
+11. Pilih Penerjemah Kode, lalu simpan tanpa mengunggah file apa pun.
+12. Di jendela obrolan, kirim prompt 
+> What were the 10 most popular movies in 2024? Chart out the total gross revenue for those movies
+
+13. Meskipun respons mungkin memakan waktu sedikit lebih lama, Anda akan melihat agen Anda mengakses sumber daya Pencarian Bing Anda untuk data film saat ini, lalu menggunakan informasi tersebut dalam kode Python untuk menghasilkan bagan.
+14. Tinjau hasilnya, yang harus menyertakan bagan dengan 10 film paling populer dari tahun 2024 dengan pendapatan kotor yang dipetakan dalam grafik. Jika Anda mengarahkan kursor ke pesan di atas yang dimulai dengan code_interpreter, Anda dapat melihat kode yang ditulisnya untuk menghasilkan bagan.
+
+Di sini Anda melihat agen Anda mencari informasi yang tepat tentang Bing, menulis kode untuk membuat diagram, dan mengembalikannya kepada Anda semua tanpa Anda mengembangkan kode apa pun untuk koneksi tersebut! Agen dapat menggunakan kekuatan model bahasa untuk memahami apa yang Anda cari dan cara membuatnya, memungkinkannya menyelesaikan tugas yang sebelumnya sangat sulit atau tidak mungkin.
+
+> Penting: Menurut [persyaratan penggunaan dan penggunaan dan tampilan](https://www.microsoft.com/en-us/bing/apis/grounding-legal#use-and-display-requirements) Grounding with Bing, Anda harus menampilkan URL situs web dan URL kueri penelusuran Bing di antarmuka kustom Anda. Jika menggunakan alat ini di aplikasi Anda sendiri, pastikan untuk mengikuti panduan tersebut.
+
+## Mengembangkan agen di aplikasi Anda
