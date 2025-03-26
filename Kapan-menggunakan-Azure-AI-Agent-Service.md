@@ -189,3 +189,114 @@ File dibuka di editor kode.
 11. Di taman bermain Agen, salin nama yang ditampilkan di panel Penyiapan untuk sumber daya Bing Anda dan masukkan di tempat penampung your_bing_connection.
 12. Setelah Anda mengganti placeholder, gunakan perintah CTRL+S untuk menyimpan perubahan, lalu gunakan perintah CTRL+Q untuk menutup editor kode sambil menjaga baris perintah cloud shell tetap terbuka.
 
+### Tulis kode untuk terhubung ke proyek Anda dan mengobrol dengan model Anda
+
+> Tips: Saat Anda menambahkan kode, pastikan untuk mempertahankan lekukan yang benar.
+
+1. Masukkan perintah berikut untuk mengedit file kode yang telah disediakan:
+
+```
+code basic-agent.py
+```
+
+> Tip: Dalam latihan ini, Anda benar-benar membangun seluruh agen sebagian besar dari awal di aplikasi Anda untuk memahami cara melakukannya. Selama pengembangan Anda sendiri, Anda dapat mereferensikan ID agen agen yang Anda buat di portal Foundry untuk menggunakan definisi agen tersebut dengan menggunakan .project_client.agents.get_agent("<agent_id>")
+
+1. Tinjau pustaka yang disertakan, perhatikan pustaka Azure AI Projects untuk klien dan alat.
+2. Dalam definisi untuk alat inisialisasi, tambahkan kode berikut untuk membuat definisi alat dan set alat:
+
+```
+ def initialize_tools():
+     # Create bing grounding tool
+     bing_connection = project_client.connections.get(
+         connection_name=os.getenv("BING_CONNECTION_NAME")
+     )
+     conn_id = bing_connection.id
+     bing = BingGroundingTool(connection_id=conn_id)
+    
+     # Create code interpreter tool
+     code_interpreter = CodeInterpreterTool()
+    
+     # Create toolset of tools
+     toolset = ToolSet()
+     toolset.add(bing)
+     toolset.add(code_interpreter)
+     return toolset
+```
+
+3. Di bawah komentar Buat agen, tambahkan kode berikut untuk membuat agen Anda:
+```
+ # Create an agent
+ agent = project_client.agents.create_agent(
+     model=deployed_model,
+     name="my-agent",
+     instructions="You are a helpful agent who provides information about movie trends. Keep answers concise, but include as much relevant data as possible.",
+     toolset=toolset,
+ )
+ print(f"Created agent, agent ID: {agent.id}")
+
+ # Create a thread
+ thread = project_client.agents.create_thread()
+ print(f"Created thread, thread ID: {thread.id}")
+
+ # Create a message
+ message = project_client.agents.create_message(
+     thread_id=thread.id,
+     role="user",
+     content="What were the 10 most popular movies in 2024? Chart out the total gross revenue for those movies",
+ )
+ print(f"Created message, message ID: {message.id}")
+```
+
+4. Tinjau kode yang baru saja Anda tambahkan, perhatikan pembuatan agen, utas, dan pesan.
+5. Di bawah komentar Jalankan agen, tambahkan kode berikut untuk menjalankan agen Anda dan mendapatkan pesan dari utas, mencatat panggilan klien yang diperlukan untuk melakukannya:
+```
+ # Run the agent
+ run = project_client.agents.create_and_process_run(thread_id=thread.id, assistant_id=agent.id)
+ print(f"Run finished with status: {run.status}")
+
+ if run.status == "failed":
+     # Check if you got "Rate limit is exceeded.", then you want to get more quota
+     print(f"Run failed: {run.last_error}")
+
+ # Get messages from the thread
+ messages = project_client.agents.list_messages(thread_id=thread.id)
+```
+
+6. Gunakan perintah CTRL+S untuk menyimpan perubahan Anda pada file kode, lalu gunakan perintah CTRL+Q untuk menutup editor kode sambil menjaga baris perintah cloud shell tetap terbuka.
+
+### Masuk ke Azure dan jalankan aplikasi
+
+Sekarang setelah kode selesai, saatnya menjalankan aplikasi.
+
+1. Di panel baris perintah cloud shell, masukkan perintah berikut untuk masuk ke Azure.
+
+```
+ az login
+```
+
+> Anda harus masuk ke Azure - meskipun sesi cloud shell sudah diautentikasi.
+
+2. Saat diminta, ikuti petunjuk untuk membuka halaman masuk di tab baru dan masukkan kode autentikasi yang disediakan dan kredensial Azure Anda. Kemudian selesaikan proses masuk di baris perintah, pilih langganan yang berisi hub Azure AI Foundry Anda jika diminta.
+
+3. Setelah Anda masuk, masukkan perintah berikut untuk menjalankan aplikasi:
+
+```
+python basic-agent.py
+```
+
+4. Amati output, yang akan menampilkan respons teks agen dan unduh file gambar. Buka file tersebut dengan perintah berikut, dan Anda akan melihat agen Anda telah membuat bagan grafis dengan pendapatan film:
+
+```
+download ./<your_image_filename>
+```
+
+5. Jangan ragu untuk mengedit konten pesan untuk mencoba pertanyaan lain, seperti film populer dari tahun lain atau genre tertentu.
+
+## Bersihkan
+
+Sekarang setelah Anda menyelesaikan latihan, Anda harus menghapus sumber daya cloud yang telah Anda buat untuk menghindari penggunaan sumber daya yang tidak perlu.
+
+1. Buka [portal Microsoft Azure](https://portal.azure.com/) di dan lihat konten grup sumber daya tempat Anda menyebarkan sumber daya hub yang digunakan dalam latihan ini.https://portal.azure.com
+2. Pada toolbar, pilih Hapus grup sumber daya.
+3. Masukkan nama grup sumber daya dan konfirmasikan bahwa Anda ingin menghapusnya.
+
