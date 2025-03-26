@@ -139,3 +139,53 @@ Di sini Anda melihat agen Anda mencari informasi yang tepat tentang Bing, menuli
 > Penting: Menurut [persyaratan penggunaan dan penggunaan dan tampilan](https://www.microsoft.com/en-us/bing/apis/grounding-legal#use-and-display-requirements) Grounding with Bing, Anda harus menampilkan URL situs web dan URL kueri penelusuran Bing di antarmuka kustom Anda. Jika menggunakan alat ini di aplikasi Anda sendiri, pastikan untuk mengikuti panduan tersebut.
 
 ## Mengembangkan agen di aplikasi Anda
+
+Sekarang setelah Anda melihat cara kerja agen dan bagaimana mereka dapat menyelesaikan tugas atas nama Anda, mari kita kembangkan aplikasi yang mengimplementasikan agen menggunakan alat bawaan yang sama.
+
+### Siapkan konfigurasi aplikasi
+
+1. Di portal Azure AI Foundry, lihat halaman Gambaran Umum untuk proyek Anda.
+2. Di area Detail proyek, perhatikan string koneksi Proyek. Anda akan menggunakan string koneksi ini untuk menyambungkan ke proyek Anda di aplikasi klien.
+3. Buka tab browser baru (menjaga portal Azure AI Foundry tetap terbuka di tab yang ada). Kemudian di tab baru, telusuri [portal Microsoft Azure](https://portal.azure.com/) di ; masuk dengan kredensial Azure Anda jika diminta.https://portal.azure.com
+
+4. Gunakan tombol [>_] di sebelah kanan bilah pencarian di bagian atas halaman untuk membuat Cloud Shell baru di portal Microsoft Azure, memilih lingkungan PowerShell. Shell cloud menyediakan antarmuka baris perintah di panel di bagian bawah portal Microsoft Azure.
+
+> Catatan: Jika sebelumnya Anda telah membuat shell cloud yang menggunakan lingkungan Bash, alihkan ke PowerShell
+
+5. Di toolbar cloud shell, di menu Pengaturan, pilih Buka versi Klasik (ini diperlukan untuk menggunakan editor kode).
+
+> Tips: Saat Anda menempelkan perintah ke cloudshell, ouput mungkin memakan sebagian besar buffer layar. Anda dapat menghapus layar dengan memasukkan perintah untuk memudahkan fokus pada setiap tugas.cls
+
+6. Di panel PowerShell, masukkan perintah berikut untuk mengkloning repositori GitHub untuk latihan ini:
+
+```
+ rm -r mslearn-ai-agents -f
+ git clone https://github.com/microsoftlearning/mslearn-ai-agents ai-agents
+```
+
+7. Setelah repositori dikloning, navigasikan ke folder yang berisi file kode aplikasi:
+
+```
+cd ai-agents/Labfiles/02-build-ai-agent/Python
+```
+
+8. Di panel baris perintah cloud shell, masukkan perintah berikut untuk menginstal pustaka yang akan Anda gunakan, yaitu:
+   * python-dotenv : Digunakan untuk memuat pengaturan dari file konfigurasi aplikasi.
+   * azure-identity: Digunakan untuk mengautentikasi dengan kredensial ID Entra.
+   * azure-ai-projects: Digunakan untuk bekerja dengan proyek Azure AI Foundry.
+
+```
+pip install python-dotenv azure-identity azure-ai-projects
+```
+
+9. Masukkan perintah berikut untuk mengedit file konfigurasi yang telah disediakan:
+
+```
+code .env
+```
+File dibuka di editor kode.
+
+10. Dalam file kode, ganti placeholder your_project_endpoint dengan string koneksi untuk proyek Anda (disalin dari halaman Gambaran Umum proyek di portal Azure AI Foundry), dan placeholder your_model_deployment dengan nama yang Anda tetapkan untuk penyebaran model GPT-4 Anda.
+11. Di taman bermain Agen, salin nama yang ditampilkan di panel Penyiapan untuk sumber daya Bing Anda dan masukkan di tempat penampung your_bing_connection.
+12. Setelah Anda mengganti placeholder, gunakan perintah CTRL+S untuk menyimpan perubahan, lalu gunakan perintah CTRL+Q untuk menutup editor kode sambil menjaga baris perintah cloud shell tetap terbuka.
+
